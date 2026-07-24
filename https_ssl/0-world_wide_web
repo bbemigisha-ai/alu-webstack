@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Display DNS information for subdomains
+
+domain=$1
+subdomain=$2
+
+show_record() {
+    host=$1
+    result=$(dig +short "$host.$domain" | head -n1)
+    echo "The subdomain $host is a A record and points to $result"
+}
+
+if [ $# -eq 2 ]; then
+    show_record "$subdomain"
+else
+    show_record "www"
+    show_record "lb-01"
+    show_record "web-01"
+    show_record "web-02"
+fi
